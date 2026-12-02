@@ -1,0 +1,59 @@
+services:
+  profile:
+    image: redis
+    volumes:
+      - me:/data
+
+  server:
+    image: ghcr.io/infratify/arena-server
+
+  avatar0:
+    image: ghcr.io/infratify/arena-avatar
+    ports:
+      - "8080:8080"
+    environment:
+      NAME: Mohd
+      COLOR: magenta
+      SERVER: server:3000
+    depends_on:
+      - profile
+      - server
+
+  avatar1:
+    image: ghcr.io/infratify/arena-avatar
+    ports:
+      - "8081:8080"
+    environment:
+      NAME: Illyas
+      COLOR: magenta
+      SERVER: server:3000
+    depends_on:
+      - profile
+      - server
+
+  avatar2:
+      image: ghcr.io/infratify/arena-avatar
+      ports:
+        - "8082:8080"
+      environment:
+        NAME: Hakim
+        COLOR: cyan
+        SERVER: server:3000
+      depends_on:
+        - profile
+        - server
+
+  avatar3:
+      image: ghcr.io/infratify/arena-avatar
+      ports:
+        - "8083:8080"
+      environment:
+        NAME: Bin
+        COLOR: white
+        SERVER: server:3000
+      depends_on:
+        - profile
+        - server
+
+volumes:
+  me:
