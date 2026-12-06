@@ -1,0 +1,33 @@
+- name: Pasang Docker dan Lancarkan Stack Prometheus + Grafana
+  hosts: node1
+  become: true
+  vars:
+    docker_users:
+      - ubuntu
+  roles:
+    - geerlingguy.docker
+
+  tasks:
+    - name: Cipta folder monitoring pada node1
+      ansible.builtin.file:
+        path: /home/ubuntu/monitoring
+        state: directory
+        owner: ubuntu
+        group: ubuntu
+        mode: "0755"
+
+    - name: Salin prometheus.yml dan compose.yaml ke node1
+      ansible.builtin.copy:
+        src: "{{ item }}"
+        dest: "/home/ubuntu/monitoring/{{ item }}"
+        owner: ubuntu
+        group: ubuntu
+        mode: "0644"
+      loop:
+        - prometheus.yml
+        - compose.yaml
+
+    - name: Jalankan stack Docker Compose
+      ansible.builtin.command: docker compose up -d
+      args:
+        chdir: /home/ubuntu/monitoring
