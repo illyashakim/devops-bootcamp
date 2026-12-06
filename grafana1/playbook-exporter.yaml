@@ -1,0 +1,5 @@
+- name: Pasang node_exporter pada semua node
+  hosts: nodes
+  become: true
+  roles:
+    - prometheus.prometheus.node_exporter
